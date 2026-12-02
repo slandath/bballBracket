@@ -2,17 +2,19 @@
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Only the latest `main` is supported with security updates.
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 1.x.x   | :white_check_mark: |
+| main (latest) | :white_check_mark: |
+| older commits | :x: |
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+Please report vulnerabilities privately via
+[GitHub Security Advisories](https://github.com/slandath/bballBracket/security/advisories/new)
+rather than filing a public issue.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Include what you found, how to reproduce it, and the impact you see.
+Expect an initial response within a few days; accepted reports are fixed
+on `main` and disclosed once the fix is deployed.

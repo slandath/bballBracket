@@ -41,6 +41,7 @@ Update `backend/.env` with required settings:
 |----------|-------------|---------|
 | `PORT` | Server port | `3000` |
 | `CORS_ORIGIN` | Allowed origins (for local dev) | `http://localhost:5173` |
+| `FRONTEND_URL` | Frontend origin, used for auth `trustedOrigins` (required) | `http://localhost:5173` |
 | `DATABASE_URL_DEV` | Local PostgreSQL connection string | `postgresql://user:pass@localhost:5432/bracketry` |
 | `DATABASE_URL_PROD` | Production PostgreSQL connection string | `postgresql://user:pass@host:5432/railway` |
 | `BETTER_AUTH_SECRET` | Secret for Better Auth | *(generate one)* |
@@ -49,8 +50,16 @@ Update `backend/.env` with required settings:
 | `GITHUB_CLIENT_SECRET` | GitHub OAuth App client secret | *(from GitHub)* |
 | `AUTH_POST_LOGIN_URL` | Redirect after successful login | `http://localhost:3000/` |
 | `AUTH_ERROR_URL` | Redirect on auth error | `http://localhost:5173/error` |
+| `ADMIN_USER_IDS` | Comma-separated local Better Auth `user.id`s treated as admins by the plugin | *(local `user.id` from the `user` table, not the GitHub ID)* |
+| `NODE_ENV` | `production` uses `DATABASE_URL_PROD`; anything else uses `DATABASE_URL_DEV` | `development` |
 
 No frontend `.env` file is needed — the app uses relative URLs and `window.location.origin`.
+
+> Granting admin access takes two steps: `ADMIN_USER_IDS` gives the Better Auth admin plugin permissions, but the app's own guard (`getAdminOrThrow`) also requires `role = 'admin'` on the user row. After the user signs in once, set it with:
+>
+> ```sql
+> UPDATE "user" SET role = 'admin' WHERE id = '<local-user-id>';
+> ```
 
 ### GitHub OAuth Configuration
 
@@ -70,10 +79,10 @@ Or run separately:
 
 ```bash
 # Terminal 1 - Backend
-pnpm --filter @bracketry/backend dev
+pnpm --filter @bballbracket/backend dev
 
 # Terminal 2 - Frontend
-pnpm --filter @bracketry/frontend dev
+pnpm --filter @bballbracket/frontend dev
 ```
 
 Access the application:
@@ -128,18 +137,24 @@ The Vite dev server runs on port `5173` and proxies `/api` requests to the backe
 ```
 ├── backend/
 │   ├── src/
+│   │   ├── db/                  # Drizzle schema + migrations
 │   │   ├── routes/              # Fastify route handlers
 │   │   ├── types/               # Zod validation schemas
-│   │   ├── utils/               # Auth, errors, DB
+│   │   ├── utils/               # Auth, errors
 │   │   ├── app.ts               # Fastify app setup
+│   │   ├── index.ts             # DB pool (Drizzle)
 │   │   └── server.ts            # Entry point
+│   ├── drizzle.config.ts        # Drizzle Kit config
 │   ├── package.json
 │   └── tsconfig.json
 ├── frontend/
 │   ├── src/
+│   │   ├── assets/              # SVG icons
 │   │   ├── components/          # Vue components
 │   │   ├── composables/         # Vue composables
-│   │   ├── lib/                 # Core logic (comparison, scoring)
+│   │   ├── lib/                 # Core logic (comparison, scoring, draw)
+│   │   ├── router/              # Vue Router
+│   │   ├── styles/              # SCSS
 │   │   ├── views/               # Page views
 │   │   ├── api.ts               # API client
 │   │   └── auth-client.ts       # Better Auth client

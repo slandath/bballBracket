@@ -45,6 +45,13 @@
       "tag": "0005_user_ban_fields",
       "hash": "03afa370277c245beee437fc10ffe69aa8b41440cc5ca135bd850a7b7971d8a2",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796234582802,
+      "tag": "0006_silly_rictor",
+      "breakpoints": true
     }
   ]
 }
