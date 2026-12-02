@@ -50,10 +50,16 @@ Update `backend/.env` with required settings:
 | `GITHUB_CLIENT_SECRET` | GitHub OAuth App client secret | *(from GitHub)* |
 | `AUTH_POST_LOGIN_URL` | Redirect after successful login | `http://localhost:3000/` |
 | `AUTH_ERROR_URL` | Redirect on auth error | `http://localhost:5173/error` |
-| `ADMIN_USER_IDS` | Comma-separated Better Auth user IDs granted admin | *(from GitHub user ID)* |
+| `ADMIN_USER_IDS` | Comma-separated local Better Auth `user.id`s treated as admins by the plugin | *(local `user.id` from the `user` table, not the GitHub ID)* |
 | `NODE_ENV` | `production` uses `DATABASE_URL_PROD`; anything else uses `DATABASE_URL_DEV` | `development` |
 
 No frontend `.env` file is needed — the app uses relative URLs and `window.location.origin`.
+
+> Granting admin access takes two steps: `ADMIN_USER_IDS` gives the Better Auth admin plugin permissions, but the app's own guard (`getAdminOrThrow`) also requires `role = 'admin'` on the user row. After the user signs in once, set it with:
+>
+> ```sql
+> UPDATE "user" SET role = 'admin' WHERE id = '<local-user-id>';
+> ```
 
 ### GitHub OAuth Configuration
 

@@ -133,7 +133,7 @@ pnpm --filter @bballbracket/backend db:studio     # Open Drizzle Studio
 - `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`
 - `AUTH_POST_LOGIN_URL`, `AUTH_ERROR_URL`, `CORS_ORIGIN`
 - `DATABASE_URL_DEV` (local) / `DATABASE_URL_PROD` (when `NODE_ENV=production`)
-- `ADMIN_USER_IDS` (comma-separated, optional — grants admin role)
+- `ADMIN_USER_IDS` (comma-separated local `user.id`s, optional — grants Better Auth plugin permissions; the app guard `getAdminOrThrow` additionally requires `role = 'admin'` on the user row, set via SQL after first sign-in)
 - `PORT` (defaults to `3000`), `NODE_ENV` (`production` selects the prod database)
 
 **Never commit secrets from `.env` files.**
