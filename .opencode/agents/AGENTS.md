@@ -102,9 +102,11 @@ pnpm --filter @bballbracket/backend db:studio     # Open Drizzle Studio
 
 - Use `@tanstack/vue-query` for data fetching
 - Configure `VueQueryPlugin` in `main.ts` with `staleTime`, `retry`
-- Create composables in `frontend/src/composables/`:
-  - `useActiveTemplate()`, `useCurrentBracket()`
-  - `useCreateBracket()`, `useUpdateBracket()`
+- Composables live in `frontend/src/composables/`:
+  - Data fetching: `useBrackets()`, `useTemplates()`, `useActiveTemplateOnLogin()`
+  - Bracket state: `useBracketStorage()`, `useBracketActions()`, `useSelectionState()`
+  - Scoring: `useBracketScore()`, `useEvaluateBracket()`
+  - UI concerns: `useAuthRedirect()`, `useToast()`, `useTypedSession()`
 - Use toast notifications for global error handling
 
 ### Data Types Alignment
@@ -130,6 +132,9 @@ pnpm --filter @bballbracket/backend db:studio     # Open Drizzle Studio
 - `BETTER_AUTH_URL`, `FRONTEND_URL`, `BETTER_AUTH_SECRET`
 - `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`
 - `AUTH_POST_LOGIN_URL`, `AUTH_ERROR_URL`, `CORS_ORIGIN`
+- `DATABASE_URL_DEV` (local) / `DATABASE_URL_PROD` (when `NODE_ENV=production`)
+- `ADMIN_USER_IDS` (comma-separated, optional — grants admin role)
+- `PORT` (defaults to `3000`), `NODE_ENV` (`production` selects the prod database)
 
 **Never commit secrets from `.env` files.**
 
