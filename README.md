@@ -1,5 +1,8 @@
 # Basketball Bracket
 
+> [!NOTE]
+> **Archived (December 30, 2026).** This project is no longer maintained and the hosted app has been shut down. The code is kept here for reference; issues and pull requests are closed.
+
 A digital bracket to track your picks for a single-elimination basketball tournament.
 
 Powered by [Bracketry](https://github.com/sbachinin/bracketry)
