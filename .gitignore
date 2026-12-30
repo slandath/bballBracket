@@ -9,3 +9,6 @@ writings/
 .env.*
 backend/.env
 frontend/.env
+
+# Local opencode tooling deps (package.json is untracked)
+.opencode/package-lock.json
